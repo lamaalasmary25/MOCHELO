@@ -1,63 +1,75 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Matcha Cafe</title>
+    <title>Contact Us | MOCHELO</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>Matcha Cafe</h1>
+    <div id="header-placeholder"></div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-        </nav>
-    </header>
+    <section class="contact-page">
 
-    <!-- Contact Section -->
-    <main>
-        <section class="contact">
+        <div class="contact-heading">
+
+            <p class="subtitle">GET IN TOUCH</p>
+
             <h2>Contact Us</h2>
 
-            <p>We would love to hear from you!</p>
+            <p>
+                Have a question or suggestion?
+                We would love to hear from you!
+            </p>
 
-            <div class="contact-info">
-                <p>Email: info@matchacafe.com</p>
-                <p>Phone: 0500000000</p>
-            </div>
+        </div>
 
-            <form action="#" method="post">
+        <div class="contact-details">
 
-                <label for="name">Full Name</label>
-                <input type="text" id="name" name="name"
-                       placeholder="Enter your name" required>
+            <p><strong>Email:</strong> hello@mochelo.com</p>
 
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email"
-                       placeholder="Enter your email" required>
+            <p>
+                <strong>Instagram:</strong>
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Follow us on Instagram
+                </a>
+            </p>
 
-                <label for="message">Your Message</label>
-                <textarea id="message" name="message"
-                          placeholder="Write your message"
-                          required></textarea>
+        </div>
 
-                <button type="submit">Send Message</button>
+        <form class="contact-form" action="#" method="post">
 
-            </form>
-        </section>
-    </main>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Matcha Cafe. All Rights Reserved.</p>
-    </footer>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject"
+                   placeholder="Enter the subject" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message"
+                      placeholder="Write your message" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
