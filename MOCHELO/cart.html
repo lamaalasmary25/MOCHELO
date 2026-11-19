@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOCHELO | Cart</title>
+    <link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css?v=4">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <!-- شريط كود الخصم الطافي أعلى الشاشة (اختياري وقابل للإغلاق) -->
+    <div id="floating-promo" class="floating-promo">
+        <span>Use code <strong>MOCHELO10</strong> for 10% off your order!</span>
+        <button type="button" id="close-promo-btn" aria-label="Close promo banner">×</button>
+    </div>
+
+    <!-- الهيدر وقائمة التنقل -->
+    <div id="header-placeholder"></div>
+
+    <!-- عنوان الصفحة -->
+    <section class="page-banner">
+        <p class="subtitle">YOUR ORDER</p>
+        <h1>Shopping Cart & Checkout</h1>
+        <p class="banner-desc">Review your selected matcha moments and complete your order below.</p>
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="cart-container">
+
+        <!-- العمود الأيسر: جدول المنتجات -->
+        <section class="cart-section">
+            <h2>Your Cart Items</h2>
+
+            <div class="table-wrapper">
+                <table id="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price (SAR)</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-body">
+                        <tr data-price="24">
+                            <td>Iced Matcha Latte</td>
+                            <td>Drinks</td>
+                            <td class="item-price">24</td>
+                            <td>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn minus-btn">−</button>
+                                    <span class="item-qty">2</span>
+                                    <button type="button" class="qty-btn plus-btn">+</button>
+                                </div>
+                            </td>
+                            <td class="item-subtotal">48 SAR</td>
+                            <td>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </td>
+                        </tr>
+                        <tr data-price="28">
+                            <td>Matcha Cheesecake</td>
+                            <td>Desserts</td>
+                            <td class="item-price">28</td>
+                            <td>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn minus-btn">−</button>
+                                    <span class="item-qty">1</span>
+                                    <button type="button" class="qty-btn plus-btn">+</button>
+                                </div>
+                            </td>
+                            <td class="item-subtotal">28 SAR</td>
+                            <td>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </td>
+                        </tr>
+                        <tr data-price="95">
+                            <td>Ceremonial Matcha Whisk Set</td>
+                            <td>Matcha Store</td>
+                            <td class="item-price">95</td>
+                            <td>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn minus-btn">−</button>
+                                    <span class="item-qty">1</span>
+                                    <button type="button" class="qty-btn plus-btn">+</button>
+                                </div>
+                            </td>
+                            <td class="item-subtotal">95 SAR</td>
+                            <td>
+                                <button type="button" class="remove-btn">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="home.html" class="continue-link">← Continue Shopping</a>
+        </section>
+
+        <!-- العمود الأيمن: ملخص الطلب + تفاصيل إتمام الطلب -->
+        <div class="right-column">
+
+            <!-- بطاقة ملخص الطلب -->
+            <section class="summary-card">
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span><strong id="subtotal-amount">171</strong> SAR</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery Fee:</span>
+                    <span><strong id="delivery-fee">15</strong> SAR</span>
+                </div>
+
+                <!-- خانة كود الخصم (اختيارية، تحت رسوم التوصيل وفوق الإجمالي) -->
+                <div class="promo-section">
+                    <label for="promo-code">Have a discount code?</label>
+                    <div class="promo-input-group">
+                        <input type="text" id="promo-code" placeholder="Enter code (Optional)">
+                        <button type="button" id="apply-promo-btn">Apply</button>
+                    </div>
+                    <small id="promo-msg" class="promo-msg"></small>
+                </div>
+
+                <!-- صف الخصم (يظهر فقط عند تطبيق كود صحيح) -->
+                <div class="summary-row discount-row hidden" id="discount-row">
+                    <span>Discount (10%):</span>
+                    <span>-<strong id="discount-amount">0</strong> SAR</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-row grand-total">
+                    <span>Total:</span>
+                    <span><strong id="total-amount">186</strong> SAR</span>
+                </div>
+
+                <!-- زر إظهار بيانات إتمام الطلب -->
+                <button type="button" id="proceed-checkout-btn" class="primary-btn">Proceed to Checkout</button>
+            </section>
+
+            <!-- بطاقة بيانات إتمام الطلب (مخفية وتظهر عند الضغط على Proceed to Checkout) -->
+            <section id="checkout-section" class="checkout-section hidden">
+                <h2>Checkout Details</h2>
+
+                <form id="checkout-form" action="#" method="POST" novalidate>
+
+                    <!-- المربع 1: بيانات العميل (مفتوح تلقائياً) -->
+                    <div class="accordion-item open" id="acc-customer">
+                        <button type="button" class="accordion-header">
+                            <div class="acc-title-wrap">
+                                <span class="acc-icon" aria-hidden="true">
+                                    <!-- أيقونة الشخص SVG -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3>Customer Information</h3>
+                                    <span class="acc-subtitle" id="customer-preview">Full name, phone & email</span>
+                                </div>
+                            </div>
+                            <span class="acc-arrow">▾</span>
+                        </button>
+
+                        <div class="accordion-body">
+                            <div class="form-group">
+                                <label for="full-name">Full Name *</label>
+                                <input type="text" id="full-name" name="full_name" placeholder="Enter your full name" required>
+                                <small class="error-msg" id="name-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="05XXXXXXXX" required>
+                                <small class="error-msg" id="phone-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                                <small class="error-msg" id="email-error"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- المربع 2: عنوان التوصيل + العناوين المحفوظة + الملاحظات -->
+                    <div class="accordion-item" id="acc-address">
+                        <button type="button" class="accordion-header">
+                            <div class="acc-title-wrap">
+                                <span class="acc-icon" aria-hidden="true">
+                                    <!-- أيقونة الموقع SVG -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3>Delivery Address</h3>
+                                    <span class="acc-subtitle" id="address-preview">Enter or choose a saved address</span>
+                                </div>
+                            </div>
+                            <span class="acc-arrow">▾</span>
+                        </button>
+
+                        <div class="accordion-body">
+                            <div class="form-group">
+                                <label for="address">Address Details *</label>
+                                <textarea id="address" name="address" rows="3" placeholder="District, street name, building number" required></textarea>
+                                <small class="error-msg" id="address-error"></small>
+                            </div>
+
+                            <!-- قائمة العناوين المحفوظة (فوق الملاحظات، باسم المكان فقط) -->
+                            <div class="saved-addresses">
+                                <p class="saved-title">Saved Addresses:</p>
+                                <div class="saved-address-list">
+                                    <button type="button" class="saved-address-card" data-address="Home">
+                                        <strong>Home</strong>
+                                    </button>
+                                    <button type="button" class="saved-address-card" data-address="University">
+                                        <strong>University</strong>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- ملاحظات التوصيل (تحت العناوين المحفوظة) -->
+                            <div class="form-group">
+                                <label for="notes">Delivery Notes (Optional)</label>
+                                <input type="text" id="notes" name="notes" placeholder="e.g., Less ice, call upon arrival...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- المربع 3: طريقة الدفع -->
+                    <div class="accordion-item" id="acc-payment">
+                        <button type="button" class="accordion-header">
+                            <div class="acc-title-wrap">
+                                <span class="acc-icon" aria-hidden="true">
+                                    <!-- أيقونة الدفع SVG (بنفس ستايل الصورة المرجعية) -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                        <circle cx="12" cy="12" r="2.5"></circle>
+                                        <path d="M6 12h.01M18 12h.01"></path>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3>Payment Method</h3>
+                                    <span class="acc-subtitle" id="payment-preview">Apple Pay</span>
+                                </div>
+                            </div>
+                            <span class="acc-arrow">▾</span>
+                        </button>
+
+                        <div class="accordion-body">
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="Cash on Delivery">
+                                    <span>Cash on Delivery</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="Mada / Credit Card">
+                                    <span>Mada / Credit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="Apple Pay" checked>
+                                    <span>Apple Pay</span>
+                                </label>
+                            </div>
+                            <small class="error-msg" id="payment-error"></small>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="place-order-btn" class="primary-btn">Confirm Order</button>
+
+                    <div id="order-success" class="success-msg"></div>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/cart.js?v=3"></script>
+</body>
+</html>
