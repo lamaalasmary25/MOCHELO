@@ -1,96 +1,66 @@
+/* ============================
+   MOCHELO - MATCHA MENU
+============================ */
 
-// Load Header and Footer
+// Cart counter
+let cartCount = 0;
 
-async function loadComponent(elementId, filePath) {
+const cartCounter = document.getElementById("cart-count");
+const addButtons = document.querySelectorAll(".add-btn");
 
-    try {
+// Add drinks to cart
+addButtons.forEach(button => {
+    button.addEventListener("click", function () {
 
-        const response = await fetch(filePath);
+        cartCount++;
 
-        if (!response.ok) {
-            throw new Error("Could not load " + filePath);
-        }
+        // Update cart counter
+        cartCounter.textContent = cartCount;
 
-        const content = await response.text();
+        // Get drink name
+        const itemName = this.dataset.name;
 
-        document.getElementById(elementId).innerHTML = content;
-
-    } catch (error) {
-
-        console.error(error);
-
-    }
-}
-
-
-// Highlight Current Page
-
-function setActiveLink() {
-
-    const currentPage = window.location.pathname.split("/").pop();
-
-    const links = document.querySelectorAll(".navbar a");
-
-    links.forEach(link => {
-
-        const linkPage = link.getAttribute("href");
-
-        if (linkPage === currentPage) {
-            link.classList.add("active");
-        }
-
+        // Confirmation message
+        alert(itemName + " added to your cart!");
     });
-
-}
-
-
-// Hero Image Slideshow
-
-function startSlideshow() {
-
-    const heroImage = document.getElementById("hero-slideshow");
-
-    if (!heroImage) {
-        return;
-    }
-
-    const images = [
-
-        "assets/images/hero.jpg",
-        "assets/images/matcha.jpg",
-        "assets/images/desserts.jpg"
-
-    ];
-
-    let currentIndex = 0;
-
-    setInterval(() => {
-
-        currentIndex = (currentIndex + 1) % images.length;
-
-        heroImage.src = images[currentIndex];
-
-    }, 4000);
-
-}
+});
 
 
-// Load Components When Page Starts
+// ============================
+// MENU CATEGORY FILTER
+// ============================
 
-document.addEventListener("DOMContentLoaded", async () => {
+const categoryButtons = document.querySelectorAll(".category");
+const productCards = document.querySelectorAll(".product-card");
 
-    await loadComponent(
-        "header-placeholder",
-        "includes/header.html"
-    );
+categoryButtons.forEach(button => {
+    button.addEventListener("click", function () {
 
-    await loadComponent(
-        "footer-placeholder",
-        "includes/footer.html"
-    );
+        // Remove active class from all buttons
+        categoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
 
-    setActiveLink();
+        // Add active class to clicked button
+        this.classList.add("active");
 
-    startSlideshow();
+        // Get selected category
+        const selectedCategory = this.dataset.category;
 
+        // Filter drinks
+        productCards.forEach(card => {
+
+            const productCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                productCategory === selectedCategory
+            ) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+    });
 });
