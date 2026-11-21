@@ -1,0 +1,342 @@
+:root {
+    --coffee-brown: #A77B5B;
+    --dark-mocha: #493329;
+    --soft-cream: #F7F3E9;
+    --berry-accent: #8E4A5A;
+    --pastry-gold: #C2965B;
+    --white: #FFFFFF;
+}
+
+/* Header & Footer alignment for includes */
+.site-header {
+    background-color: var(--olive-green);
+    padding: 14px 8%;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-header .logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.site-header .navbar {
+    padding: 0;
+    background-color: transparent;
+    gap: 22px;
+}
+
+.site-header .navbar a {
+    color: var(--warm-cream);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.site-header .navbar a:hover,
+.site-header .navbar a.active-link {
+    color: var(--matcha);
+    font-weight: bold;
+}
+
+/* Search Bar */
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+#menu-search {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 18px;
+    border: 1.5px solid var(--sage-olive);
+    border-radius: 25px;
+    background-color: var(--soft-cream);
+    color: var(--olive-green);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#menu-search:focus {
+    border-color: var(--olive-green);
+    box-shadow: 0 0 0 3px rgba(64, 72, 32, 0.12);
+}
+
+/* Product Card Additions & CSS Filter Effect */
+.product-card .product-image img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+    filter: brightness(1.07);
+}
+
+.item-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    color: var(--white);
+    font-weight: bold;
+}
+
+.matcha-tag {
+    background-color: var(--sage-olive);
+}
+
+.fruity-tag {
+    background-color: var(--berry-accent);
+}
+
+.coffee-tag {
+    background-color: var(--dark-mocha);
+}
+
+.pastry-tag {
+    background-color: var(--pastry-gold);
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.details-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--olive-green);
+    border-radius: 20px;
+    background-color: transparent;
+    color: var(--olive-green);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.details-btn:hover {
+    background-color: var(--olive-green);
+    color: var(--warm-cream);
+}
+
+.no-results {
+    margin-top: 30px;
+    color: var(--sage-olive);
+    font-size: 16px;
+}
+
+/* Ordered & Unordered Lists Section */
+.menu-info-section {
+    padding: 50px 8%;
+    background-color: var(--beige);
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.info-box {
+    background-color: var(--warm-cream);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.info-box h3 {
+    color: var(--olive-green);
+    margin-bottom: 14px;
+}
+
+.info-box ol,
+.info-box ul {
+    padding-left: 20px;
+    color: var(--dark-mocha);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* Product Details Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(41, 33, 25, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--warm-cream);
+    max-width: 440px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: var(--olive-green);
+    cursor: pointer;
+}
+
+.modal-meta {
+    font-size: 13px;
+    color: var(--coffee-brown);
+    margin: 6px 0 10px;
+}
+
+.modal-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--olive-green);
+    margin: 14px 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.primary-btn {
+    background-color: var(--olive-green);
+    color: var(--warm-cream);
+    border: none;
+}
+
+.primary-btn:hover {
+    background-color: var(--sage-olive);
+}
+
+.secondary-btn {
+    border: 1px solid var(--olive-green);
+    color: var(--olive-green);
+}
+
+.secondary-btn:hover {
+    background-color: var(--beige);
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: var(--olive-green);
+    color: var(--warm-cream);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 1100;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Footer Layout */
+.site-footer {
+    background-color: var(--olive-green);
+    color: var(--warm-cream);
+    padding: 40px 8% 20px;
+    text-align: left;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: var(--matcha);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(244, 236, 220, 0.2);
+    padding-top: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+    }
+
+    .site-header .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .highlights-grid,
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .site-header {
+        padding: 12px 5%;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}
