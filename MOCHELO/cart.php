@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOCHELO | Cart</title>
+
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/cart.css">
+
+    <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+
+    <?php include 'includes/header.php'; ?>
+
+    <main class="cart-page">
+
+        <section class="cart-banner">
+            <h1>Shopping Cart & Checkout</h1>
+            <p>Review your selected matcha moments before checking out.</p>
+        </section>
+
+        <!-- CART -->
+        <section class="cart-container">
+
+            <!-- PRODUCTS -->
+            <div class="cart-section">
+
+                <div class="cart-table-wrapper">
+
+                    <table class="cart-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price (SAR)</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cart-body"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="continue-shopping">
+                    <a href="drinks.php" class="continue-btn">
+                        Shop Drinks
+                    </a>
+
+                    <a href="desserts.php" class="continue-btn">
+                        Shop Desserts
+                    </a>
+
+                    <a href="matcha-store.php" class="continue-btn">
+                        Shop Matcha Store
+                    </a>
+                </div>
+
+
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span><span id="subtotal-amount">0.00</span> SAR</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span><span id="delivery-fee">0.00</span> SAR</span>
+                </div>
+
+                <div class="summary-row hidden" id="discount-row">
+                    <span>Discount (10%)</span>
+                    <span>- <span id="discount-amount">0</span> SAR</span>
+                </div>
+
+                <div class="promo-section">
+
+                    <label for="promo-code">Discount Code</label>
+
+                    <div class="promo-input-group">
+                        <input
+                            type="text"
+                            id="promo-code"
+                            placeholder="Enter promo code">
+
+                        <button type="button" id="apply-promo-btn">
+                            Apply
+                        </button>
+                    </div>
+
+                    <p id="promo-msg" class="promo-msg"></p>
+
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span><span id="total-amount">0.00</span> SAR</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="proceed-checkout-btn"
+                    class="primary-btn">
+                    Proceed to Checkout
+                </button>
+
+            </aside>
+
+        </section>
+
+        <!-- CHECKOUT -->
+        <section id="checkout-section" class="checkout-section hidden">
+
+            <h2>Checkout</h2>
+
+            <form id="checkout-form" novalidate>
+
+                <!-- CUSTOMER INFORMATION -->
+                <div class="accordion-item open" id="acc-customer">
+
+                    <button type="button" class="accordion-header">
+                        <span>01. Customer Information</span>
+                        <span>+</span>
+                    </button>
+
+                    <div class="accordion-content">
+
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="full-name"
+                                placeholder="Enter your full name">
+
+                            <small id="name-error" class="error-message"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="05XXXXXXXX">
+
+                            <small id="phone-error" class="error-message"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="example@email.com">
+
+                            <small id="email-error" class="error-message"></small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DELIVERY ADDRESS -->
+                <div class="accordion-item" id="acc-address">
+
+                    <button type="button" class="accordion-header">
+                        <span>02. Delivery Address</span>
+                        <span>+</span>
+                    </button>
+
+                    <div class="accordion-content">
+
+                        <label>Saved Addresses</label>
+
+                        <div class="saved-addresses">
+
+                            <button
+                                type="button"
+                                class="saved-address-card"
+                                data-address="Home">
+
+                                <span>Home</span>
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="saved-address-card"
+                                data-address="University">
+
+                                <span>University</span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="address">Delivery Address</label>
+
+                            <textarea
+                                id="address"
+                                rows="4"
+                                placeholder="Enter your complete delivery address"></textarea>
+
+                            <small id="address-error" class="error-message"></small>
+
+                            <p id="address-preview" class="preview-text"></p>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="order-notes">Order Notes (Optional)</label>
+
+                            <textarea
+                                id="order-notes"
+                                rows="3"
+                                placeholder="Any special instructions?"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT METHOD -->
+                <div class="accordion-item" id="acc-payment">
+
+                    <button type="button" class="accordion-header">
+                        <span>03. Payment Method</span>
+                        <span>+</span>
+                    </button>
+
+                    <div class="accordion-content">
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="Cash on Delivery">
+
+                                <span>Cash on Delivery</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="Mada / Credit Card">
+
+                                <span>Mada / Credit Card</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="Apple Pay"
+                                    checked>
+
+                                <span>Apple Pay</span>
+                            </label>
+
+                        </div>
+
+                        <small id="payment-error" class="error-message"></small>
+
+                        <p class="preview-text">
+                            Selected Payment:
+                            <span id="payment-preview">Apple Pay</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ORDER CONFIRMATION -->
+                <div class="checkout-submit">
+
+                    <button type="submit" class="primary-btn">
+                        Confirm Order
+                    </button>
+
+                    <p id="checkout-message" class="success-msg"></p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
+
+</body>
+
+</html>
