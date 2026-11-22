@@ -1,0 +1,285 @@
+
+/* ===== MATCHA STORE PAGE ===== */
+
+.store-hero {
+    min-height: 430px;
+    background-color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-subtitle {
+    color: var(--olive);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    color: var(--dark-green);
+    font-size: 3rem;
+    margin-bottom: 18px;
+}
+
+.hero-content p:not(.hero-subtitle) {
+    color: var(--brown);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--cream);
+    padding: 13px 30px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background-color: var(--olive);
+}
+
+/* ===== PRODUCTS SECTION ===== */
+
+.products-section {
+    background-color: var(--white);
+    padding: 70px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: var(--olive);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    color: var(--dark-green);
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.section-heading span {
+    color: var(--brown);
+}
+
+/* ===== PRODUCTS GRID ===== */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px 25px;
+}
+
+.product-card {
+    background-color: var(--cream);
+    padding: 15px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+/* رابط تفاصيل المنتج */
+
+.product-link {
+    display: block;
+    text-decoration: none;
+}
+
+.product-link h3 {
+    color: var(--dark-green);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.product-link:hover h3 {
+    color: var(--olive);
+}
+
+.product-card > p {
+    color: var(--brown);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    min-height: 48px;
+    margin-bottom: 15px;
+}
+
+/* السعر وزر الإضافة */
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--beige);
+    padding-top: 15px;
+}
+
+.product-bottom span {
+    color: var(--dark-green);
+    font-weight: 700;
+}
+
+.add-btn {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--dark-green);
+    color: var(--cream);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background-color: var(--olive);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .store-hero {
+        min-height: 350px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.1rem;
+    }
+
+    .products-section {
+        padding: 50px 5%;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 300px;
+    }
+}
+/* ===== MATCHA STORE - HOME COLORS ===== */
+
+.store-hero {
+    background-color: var(--cream);
+}
+
+.hero-content h1 {
+    color: var(--dark-green);
+}
+
+.hero-subtitle {
+    color: var(--olive);
+}
+
+.hero-content p:not(.hero-subtitle) {
+    color: var(--brown);
+}
+
+.shop-btn {
+    background-color: var(--dark-green);
+    color: var(--cream);
+}
+
+.shop-btn:hover {
+    background-color: var(--olive);
+}
+
+/* Products Section */
+
+.products-section {
+    background-color: var(--cream);
+}
+
+.section-heading h2 {
+    color: var(--dark-green);
+}
+
+.section-heading p {
+    color: var(--olive);
+}
+
+.section-heading span {
+    color: var(--brown);
+}
+
+/* Product Cards */
+
+.product-card {
+    background-color: var(--white);
+    border: 1px solid var(--beige);
+}
+
+.product-link h3 {
+    color: var(--dark-green);
+}
+
+.product-card > p {
+    color: var(--brown);
+}
+
+.product-bottom span {
+    color: var(--dark-green);
+}
+
+.product-bottom {
+    border-top-color: var(--beige);
+}
+
+/* Add Button */
+
+.add-btn {
+    background-color: var(--dark-green);
+    color: var(--cream);
+}
+
+.add-btn:hover {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+}

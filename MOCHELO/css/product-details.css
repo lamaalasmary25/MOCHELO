@@ -1,0 +1,124 @@
+
+/* ===== PRODUCT DETAILS PAGE ===== */
+
+.product-details {
+    max-width: 1100px;
+    margin: 65px auto;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.details-image {
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--beige);
+}
+
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-content {
+    padding: 15px;
+}
+
+.details-subtitle {
+    color: var(--olive);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.details-content h1 {
+    color: var(--dark-green);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.details-description,
+.details-extra {
+    color: var(--brown);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.details-price {
+    color: var(--dark-green);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 25px 0;
+}
+
+.details-add-btn {
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--cream);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.details-add-btn:hover {
+    background-color: var(--olive);
+}
+
+.back-link {
+    display: block;
+    margin-top: 22px;
+    color: var(--dark-green);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: var(--olive);
+}
+
+.not-found {
+    text-align: center;
+    padding: 100px 20px;
+    background-color: var(--cream);
+}
+
+.not-found h1 {
+    color: var(--dark-green);
+    margin-bottom: 15px;
+}
+
+.not-found p {
+    color: var(--brown);
+    margin-bottom: 20px;
+}
+
+.not-found a {
+    color: var(--dark-green);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .product-details {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .details-image {
+        height: 320px;
+    }
+
+    .details-content h1 {
+        font-size: 1.8rem;
+    }
+}
