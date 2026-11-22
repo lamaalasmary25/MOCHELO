@@ -19,10 +19,10 @@
 
             <h3>Quick Links</h3>
 
-            <a href="home.html">Home</a>
-            <a href="drinks.html">Drinks</a>
-            <a href="desserts.html">Desserts</a>
-            <a href="matcha-store.html">Matcha Store</a>
+            <a href="home.php">Home</a>
+            <a href="drinks.php">Drinks</a>
+            <a href="desserts.php">Desserts</a>
+            <a href="matcha-store.php">Matcha Store</a>
 
         </div>
 
