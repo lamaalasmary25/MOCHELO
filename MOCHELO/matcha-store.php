@@ -10,7 +10,7 @@
 
     <link rel="icon" href="assets/favicon.png">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/matcha-store.css">
+    <link rel="stylesheet" href="css/matcha-store.css?v=2">
 
     <script src="js/matcha-store.js" defer></script>
 </head>
@@ -195,3 +195,4 @@
 
 </body>
 </html>
+
