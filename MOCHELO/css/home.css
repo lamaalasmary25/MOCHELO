@@ -84,6 +84,7 @@ img {
     gap: 40px;
     padding: 70px 8%;
     background-color: var(--beige);
+    border-bottom: 3px solid #A8A85C;
 }
 
 .hero-content {
@@ -382,3 +383,4 @@ img {
         font-size: 13px;
     }
 }
+

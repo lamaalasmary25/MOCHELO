@@ -9,23 +9,10 @@
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/menu.css?v=2">
 
     <script src="js/menu.js" defer></script>
-    <style>
-        .page-badge {
-            display: inline-block;
-            background-color: var(--dark-green);
-            color: var(--cream);
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-bottom: 14px;
-        }
-    </style>
-
-
+    
 </head>
 
 <body>

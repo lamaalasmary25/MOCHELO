@@ -7,8 +7,8 @@
     <title>About Us & Contact | MOCHELO</title>
 
     <!-- ملفات CSS الخارجية -->
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/about-contact.css">
+    <link rel="stylesheet" href="css/home.css?v=2">
+    <link rel="stylesheet" href="css/about-contact.css?v=2">
 </head>
 
 <body>

@@ -12,7 +12,7 @@
     <link rel="icon" href="assets/favicon.png">
 
     <!-- ملف تنسيق الصفحة الرئيسية -->
-    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/home.css?v=2">
 
     <!-- ملف تنسيق شريط الخصم -->
     <link rel="stylesheet" href="css/promo.css">
