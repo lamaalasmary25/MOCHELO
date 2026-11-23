@@ -9,7 +9,7 @@
 
     <link rel="icon" href="assets/favicon.png">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/cart.css?v=6">
 
     <script src="js/cart.js" defer></script>
 </head>
@@ -21,15 +21,16 @@
     <main class="cart-page">
 
         <section class="cart-banner">
+            <p class="subtitle">YOUR ORDER</p>
             <h1>Shopping Cart & Checkout</h1>
             <p>Review your selected matcha moments before checking out.</p>
         </section>
 
-        <!-- CART -->
         <section class="cart-container">
 
-            <!-- PRODUCTS -->
             <div class="cart-section">
+
+                <h2>Your Cart Items</h2>
 
                 <div class="cart-table-wrapper">
 
@@ -52,7 +53,6 @@
 
                 </div>
 
-
                 <div class="continue-shopping">
                     <a href="drinks.php" class="continue-btn">
                         Shop Drinks
@@ -67,10 +67,8 @@
                     </a>
                 </div>
 
-
             </div>
 
-            <!-- ORDER SUMMARY -->
             <aside class="cart-summary">
 
                 <h2>Order Summary</h2>
@@ -109,6 +107,15 @@
 
                 </div>
 
+                <div class="promo-section">
+                    <label for="order-notes">Order Notes (Optional)</label>
+                    <input
+                        type="text"
+                        id="order-notes"
+                        form="checkout-form"
+                        placeholder="Any instructions?">
+                </div>
+
                 <div class="summary-total">
                     <span>Total</span>
                     <span><span id="total-amount">0.00</span> SAR</span>
@@ -125,18 +132,27 @@
 
         </section>
 
-        <!-- CHECKOUT -->
         <section id="checkout-section" class="checkout-section hidden">
 
             <h2>Checkout</h2>
 
             <form id="checkout-form" novalidate>
 
-                <!-- CUSTOMER INFORMATION -->
                 <div class="accordion-item open" id="acc-customer">
 
                     <button type="button" class="accordion-header">
-                        <span>01. Customer Information</span>
+                        <span class="acc-header-left">
+                            <span class="acc-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <span class="acc-header-main">
+                                <span class="acc-title">Customer Information</span>
+                                <small class="acc-selected-preview">Full name, phone and email</small>
+                            </span>
+                        </span>
                         <span>+</span>
                     </button>
 
@@ -179,75 +195,98 @@
 
                 </div>
 
-                <!-- DELIVERY ADDRESS -->
                 <div class="accordion-item" id="acc-address">
 
                     <button type="button" class="accordion-header">
-                        <span>02. Delivery Address</span>
+                        <span class="acc-header-left">
+                            <span class="acc-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </span>
+                            <span class="acc-header-main">
+                                <span class="acc-title">Delivery Address</span>
+                                <small id="address-header-selected" class="acc-selected-preview">Enter or choose a saved address</small>
+                            </span>
+                        </span>
                         <span>+</span>
                     </button>
 
                     <div class="accordion-content">
 
-                        <label>Saved Addresses</label>
-
-                        <div class="saved-addresses">
-
-                            <button
-                                type="button"
-                                class="saved-address-card"
-                                data-address="Home">
-
-                                <span>Home</span>
-
-                            </button>
-
-                            <button
-                                type="button"
-                                class="saved-address-card"
-                                data-address="University">
-
-                                <span>University</span>
-
-                            </button>
-
-                        </div>
+                        <input type="hidden" id="address" name="address" value="">
 
                         <div class="form-group">
-
-                            <label for="address">Delivery Address</label>
-
-                            <textarea
-                                id="address"
-                                rows="4"
-                                placeholder="Enter your complete delivery address"></textarea>
-
+                            <label for="addr-city">Address Details *</label>
+                            <div class="slash-address-box">
+                                <input type="text" id="addr-city" placeholder="City">
+                                <span class="slash-sep">/</span>
+                                <input type="text" id="addr-street" placeholder="Street">
+                                <span class="slash-sep">/</span>
+                                <input type="text" id="addr-district" placeholder="District">
+                                <span class="slash-sep">/</span>
+                                <input type="text" id="addr-postal" placeholder="Postal Code">
+                            </div>
                             <small id="address-error" class="error-message"></small>
-
-                            <p id="address-preview" class="preview-text"></p>
-
                         </div>
 
                         <div class="form-group">
-
-                            <label for="order-notes">Order Notes (Optional)</label>
-
+                            <label for="extra-address-details">Additional Details (Optional)</label>
                             <textarea
-                                id="order-notes"
-                                rows="3"
-                                placeholder="Any special instructions?"></textarea>
-
+                                id="extra-address-details"
+                                rows="2"
+                                placeholder="Building / Floor / Other"></textarea>
                         </div>
+
+                        <div id="address-save-panel" class="address-save-panel hidden">
+                            <p class="label-panel-title">Select Address Label</p>
+                            <div class="address-label-chips">
+                                <button type="button" class="label-chip selected" data-label="Home">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                    </svg>
+                                    <span>Home</span>
+                                </button>
+                                <button type="button" class="label-chip" data-label="University">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                    </svg>
+                                    <span>University</span>
+                                </button>
+                            </div>
+                            <button type="button" id="save-address-btn" class="save-addr-btn">Save Address</button>
+                        </div>
+
+                        <div id="saved-addresses-wrapper" class="saved-addresses-wrapper hidden">
+                            <p class="label-panel-title">Saved Addresses</p>
+                            <div id="saved-addresses-list" class="saved-addresses-list"></div>
+                        </div>
+
+                        <p id="address-preview" class="preview-text hidden"></p>
 
                     </div>
 
                 </div>
 
-                <!-- PAYMENT METHOD -->
                 <div class="accordion-item" id="acc-payment">
 
                     <button type="button" class="accordion-header">
-                        <span>03. Payment Method</span>
+                        <span class="acc-header-left">
+                            <span class="acc-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    <circle cx="12" cy="12" r="2.5"></circle>
+                                    <path d="M6 12h.01M18 12h.01"></path>
+                                </svg>
+                            </span>
+                            <span class="acc-header-main">
+                                <span class="acc-title">Payment Method</span>
+                                <small class="acc-selected-preview">Choose your payment method</small>
+                            </span>
+                        </span>
                         <span>+</span>
                     </button>
 
@@ -296,7 +335,6 @@
 
                 </div>
 
-                <!-- ORDER CONFIRMATION -->
                 <div class="checkout-submit">
 
                     <button type="submit" class="primary-btn">
