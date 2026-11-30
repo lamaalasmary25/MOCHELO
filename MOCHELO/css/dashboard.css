@@ -442,3 +442,127 @@ html, body {
 #close-promo-btn:hover {
     color: var(--warm-cream);
 }
+
+/* ===== Contact Messages and Orders ===== */
+.admin-data-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background-color: var(--warm-cream);
+}
+
+.admin-data-table thead {
+    background-color: var(--olive-green);
+    color: var(--warm-cream);
+}
+
+.admin-data-table th,
+.admin-data-table td {
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--beige-card);
+    color: var(--olive-green);
+    font-size: 0.88rem;
+}
+
+.admin-data-table thead th {
+    color: var(--warm-cream);
+    white-space: nowrap;
+}
+
+.admin-data-table tbody tr:hover {
+    background-color: var(--beige-card);
+}
+
+.admin-data-table a {
+    color: var(--olive-green);
+    overflow-wrap: anywhere;
+}
+
+.section-count {
+    color: var(--olive-green);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.long-text-cell {
+    min-width: 170px;
+    max-width: 260px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.empty-row {
+    text-align: center !important;
+    padding: 25px !important;
+}
+
+.order-note {
+    display: block;
+    margin-top: 5px;
+    color: var(--sage-olive);
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+.order-items-cell {
+    min-width: 160px;
+}
+
+.order-items-cell > div {
+    margin-bottom: 7px;
+}
+
+.order-items-cell small {
+    display: block;
+    color: var(--sage-olive);
+}
+
+.order-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--beige-card);
+    color: var(--olive-green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending { background: var(--beige-card); color: var(--olive-green); }
+.status-processing { background: var(--matcha-soft); color: var(--olive-green); }
+.status-completed { background: var(--success-green); color: var(--warm-cream); }
+.status-cancelled { background: var(--danger-red); color: var(--warm-cream); }
+
+.order-actions-cell {
+    min-width: 150px;
+}
+
+.status-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.status-form select {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid var(--matcha-soft);
+    border-radius: 6px;
+    color: var(--olive-green);
+    background: var(--warm-cream);
+}
+
+.order-actions-cell form + form {
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .admin-data-table th,
+    .admin-data-table td {
+        padding: 9px 8px;
+        font-size: 0.82rem;
+    }
+}
