@@ -122,3 +122,29 @@
         font-size: 1.8rem;
     }
 }
+
+
+@media (max-width: 480px) {
+    .product-details {
+        margin: 18px auto;
+        padding: 14px;
+        gap: 18px;
+    }
+
+    .details-image {
+        height: 250px;
+    }
+
+    .details-content {
+        padding: 8px 2px;
+    }
+
+    .details-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .details-add-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
