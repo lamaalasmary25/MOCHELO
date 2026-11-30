@@ -1,102 +1,41 @@
 
-// Load Header and Footer
+document.addEventListener("DOMContentLoaded", () => {
 
-async function loadComponent(elementId, filePath) {
+    // إغلاق شريط الخصم
+    const closePromoBtn = document.getElementById("close-promo-btn");
+    const promo = document.getElementById("floating-promo");
 
-    try {
-
-        const response = await fetch(filePath);
-
-        if (!response.ok) {
-            throw new Error("Could not load " + filePath);
-        }
-
-        const content = await response.text();
-
-        document.getElementById(elementId).innerHTML = content;
-
-    } catch (error) {
-
-        console.error(error);
-
-    }
-}
- // 0. إغلاق شريط كود الخصم الطافي
-    if (closePromoBtn) {
+    if (closePromoBtn && promo) {
         closePromoBtn.addEventListener("click", () => {
-            document.getElementById("floating-promo").style.display = "none";
+            promo.style.display = "none";
         });
     }
 
-
-// Highlight Current Page
-
-function setActiveLink() {
-
+    // تحديد الصفحة الحالية
     const currentPage = window.location.pathname.split("/").pop();
 
-    const links = document.querySelectorAll(".navbar a");
-
-    links.forEach(link => {
-
-        const linkPage = link.getAttribute("href");
-
-        if (linkPage === currentPage) {
+    document.querySelectorAll(".navbar a").forEach(link => {
+        if (link.getAttribute("href") === currentPage) {
             link.classList.add("active");
         }
-
     });
 
-}
-
-
-// Hero Image Slideshow
-
-function startSlideshow() {
-
+    // تحريك صور الصفحة الرئيسية
     const heroImage = document.getElementById("hero-slideshow");
 
-    if (!heroImage) {
-        return;
+    if (heroImage) {
+        const images = [
+            "assets/images/matcha.png",
+            "assets/images/desserts.png",
+            "assets/images/matcha-tools.png"
+        ];
+
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % images.length;
+            heroImage.src = images[index];
+        }, 4000);
     }
-
-    const images = [
-
-        "assets/images/hero.jpg",
-        "assets/images/matcha.jpg",
-        "assets/images/desserts.jpg"
-
-    ];
-
-    let currentIndex = 0;
-
-    setInterval(() => {
-
-        currentIndex = (currentIndex + 1) % images.length;
-
-        heroImage.src = images[currentIndex];
-
-    }, 4000);
-
-}
-
-
-// Load Components When Page Starts
-
-document.addEventListener("DOMContentLoaded", async () => {
-
-    await loadComponent(
-        "header-placeholder",
-        "includes/header.html"
-    );
-
-    await loadComponent(
-        "footer-placeholder",
-        "includes/footer.html"
-    );
-
-    setActiveLink();
-
-    startSlideshow();
 
 });
