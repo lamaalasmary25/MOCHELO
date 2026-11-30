@@ -5,36 +5,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- عنوان الصفحة -->
     <title>MOCHELO | Home</title>
 
-    <!-- أيقونة الموقع -->
     <link rel="icon" href="assets/favicon.png">
 
-    <!-- ملف تنسيق الصفحة الرئيسية -->
     <link rel="stylesheet" href="css/home.css?v=2">
 
-    <!-- ملف تنسيق شريط الخصم -->
-    <link rel="stylesheet" href="css/promo.css">
+    <script src="js/home.js?v=10" defer></script>
 
-    <!-- ملف جافاسكربت الصفحة الرئيسية -->
-    <script src="js/home.js" defer></script>
+    <style>
+    h1 {
+        font-size: 40px;
+        line-height: 1.2;
+        font-weight: 700;
+    }
 
-    <!-- ملف جافاسكربت شريط الخصم -->
-    <script src="js/promo.js" defer></script>
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 32px;
+        }
+    }
 
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 28px;
+        }
+    }
+</style>
 </head>
 
 <body>
 
-    <!-- استدعاء الهيدر وشريط الخصم من ملف الهيدر المشترك -->
-    <?php include 'includes/header.php'; ?>
+    <?php include __DIR__ . '/includes/header.php'; ?>
 
     <main>
 
-        <!-- القسم الرئيسي: الترحيب بالمستخدم -->
         <section class="hero">
-
             <div class="hero-content">
 
                 <p class="subtitle">A LITTLE MOMENT OF JOY</p>
@@ -47,24 +53,20 @@
                     need to enjoy your matcha moments.
                 </p>
 
-                <!-- زر الانتقال إلى صفحة المشروبات -->
                 <a href="drinks.php" class="main-btn">
                     Explore Our Drinks
                 </a>
 
             </div>
 
-            <!-- صورة القسم الرئيسي -->
             <div class="hero-image">
-
-                <img id="hero-slideshow" src="assets/images/hero.jpg" alt="MOCHELO Matcha">
-
+                <img
+                    id="hero-slideshow"
+                    src="assets/images/matcha.png"
+                    alt="MOCHELO Matcha">
             </div>
-
         </section>
 
-
-        <!-- قسم التعريف بالمقهى -->
         <section class="intro">
 
             <p class="section-label">WELCOME TO OUR WORLD</p>
@@ -79,8 +81,6 @@
 
         </section>
 
-
-        <!-- قسم التصنيفات الرئيسية -->
         <section class="categories">
 
             <h2>Discover MOCHELO</h2>
@@ -91,56 +91,48 @@
 
             <div class="category-container">
 
-                <!-- تصنيف المشروبات -->
                 <div class="category-card">
 
                     <a href="drinks.php">
-                        <img src="assets/images/matcha.jpg" alt="Matcha Drinks">
+                        <img src="assets/images/matcha.png" alt="Matcha Drinks">
                     </a>
 
                     <h3>Drinks</h3>
 
                     <p>Explore our delicious matcha drinks.</p>
 
-                    <!-- رابط صفحة المشروبات -->
                     <a href="drinks.php" class="text-link">
                         Discover More
                     </a>
 
                 </div>
 
-
-                <!-- تصنيف الحلويات -->
                 <div class="category-card">
 
                     <a href="desserts.php">
-                        <img src="assets/images/desserts.jpg" alt="Delicious Desserts">
+                        <img src="assets/images/desserts.png" alt="Delicious Desserts">
                     </a>
 
                     <h3>Desserts</h3>
 
                     <p>Sweet treats made for your happy moments.</p>
 
-                    <!-- رابط صفحة الحلويات -->
                     <a href="desserts.php" class="text-link">
                         Discover More
                     </a>
 
                 </div>
 
-
-                <!-- تصنيف متجر الماتشا -->
                 <div class="category-card">
 
                     <a href="matcha-store.php">
-                        <img src="assets/images/matcha-tools.jpg" alt="Matcha Powder and Tools">
+                        <img src="assets/images/matcha-tools.png" alt="Matcha Powder and Tools">
                     </a>
 
                     <h3>Matcha Store</h3>
 
                     <p>Discover matcha powder and preparation tools.</p>
 
-                    <!-- رابط متجر الماتشا -->
                     <a href="matcha-store.php" class="text-link">
                         Shop Now
                     </a>
@@ -151,8 +143,6 @@
 
         </section>
 
-
-        <!-- قسم الفيديو التعريفي بالمقهى -->
         <section class="video-section">
 
             <p class="section-label">GET TO KNOW US</p>
@@ -163,10 +153,10 @@
                 Discover the MOCHELO matcha experience.
             </p>
 
-            <!-- عرض الفيديو التعريفي -->
             <div class="video-container">
 
-                <video autoplay muted loop playsinline poster="assets/images/video-cover.jpg">
+                <video autoplay muted loop playsinline
+                    poster="assets/images/video-cover.png">
 
                     <source src="assets/mochelo-intro.mp4" type="video/mp4">
 
@@ -178,11 +168,8 @@
 
         </section>
 
-
-        <!-- قسم مميزات المقهى وطريقة الاستمتاع بالخدمة -->
         <section class="why-us">
 
-            <!-- مميزات MOCHELO -->
             <div class="list-box">
 
                 <h3>Why Choose MOCHELO?</h3>
@@ -196,7 +183,6 @@
 
             </div>
 
-            <!-- خطوات الاستمتاع بتجربة MOCHELO -->
             <div class="list-box">
 
                 <h3>How to Enjoy MOCHELO</h3>
@@ -214,8 +200,7 @@
 
     </main>
 
-    <!-- استدعاء الفوتر من ملف الفوتر المشترك -->
-    <?php include 'includes/footer.php'; ?>
+    <?php include __DIR__ . '/includes/footer.php'; ?>
 
 </body>
 
