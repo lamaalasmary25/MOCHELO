@@ -1,6 +1,5 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-
     const categoryButtons = document.querySelectorAll(".category");
     const productCards = document.querySelectorAll(".product-card");
     const searchInput = document.getElementById("menu-search");
@@ -19,11 +18,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeCategory = "all";
     let currentModalItem = null;
+    let toastTimer;
 
     // Get cart from localStorage
     function getCart() {
         try {
-            return JSON.parse(localStorage.getItem("mocheloCart")) || [];
+            const cart = JSON.parse(localStorage.getItem("mocheloCart"));
+            return Array.isArray(cart) ? cart : [];
         } catch (error) {
             return [];
         }
@@ -34,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cart = getCart();
 
         const totalItems = cart.reduce((total, item) => {
-            return total + Number(item.quantity || 0);
+            return total + Math.max(0, Number(item.quantity) || 0);
         }, 0);
 
         if (cartCounter) {
@@ -49,13 +50,17 @@ document.addEventListener("DOMContentLoaded", () => {
         toastMsg.textContent = message;
         toastMsg.classList.remove("hidden");
 
-        setTimeout(() => {
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
             toastMsg.classList.add("hidden");
         }, 2200);
     }
 
     // Add product to cart
     function addToCart(product) {
+        if (!product || !product.id) return;
+
         let cart = getCart();
 
         const existingProduct = cart.find(item =>
@@ -64,22 +69,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (existingProduct) {
             existingProduct.quantity =
-                Number(existingProduct.quantity || 0) + 1;
+                (Number(existingProduct.quantity) || 0) + 1;
         } else {
             cart.push({
                 id: String(product.id),
                 name: product.name,
-                price: product.price,
-                image: product.image,
-                category: product.category,
+                price: Number(product.price) || 0,
+                image: product.image || "",
+                category: product.category || "",
                 quantity: 1
             });
         }
 
-        localStorage.setItem("mocheloCart", JSON.stringify(cart));
-
-        updateCartCounter();
-        showToast(product.name + " added to your cart!");
+        try {
+            localStorage.setItem("mocheloCart", JSON.stringify(cart));
+            updateCartCounter();
+            showToast(product.name + " added to your cart!");
+        } catch (error) {
+            showToast("Unable to save your cart.");
+        }
     }
 
     // Get product information from card
@@ -88,10 +96,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return {
             id: card.dataset.id,
-            name: card.dataset.name,
-            price: Number(card.dataset.price),
+            name: card.dataset.name || "",
+            price: Number(card.dataset.price) || 0,
             image: image ? image.getAttribute("src") : "",
-            category: card.dataset.category
+            category: card.dataset.category || ""
         };
     }
 
@@ -104,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let visibleCount = 0;
 
         productCards.forEach(card => {
-            const category = card.dataset.category;
+            const category = (card.dataset.category || "").toLowerCase();
             const name = (card.dataset.name || "").toLowerCase();
             const desc = (card.dataset.desc || "").toLowerCase();
 
@@ -131,14 +139,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // Category buttons
     categoryButtons.forEach(button => {
         button.addEventListener("click", () => {
-
             categoryButtons.forEach(btn => {
                 btn.classList.remove("active");
             });
 
             button.classList.add("active");
 
-            activeCategory = button.dataset.category;
+            activeCategory =
+                (button.dataset.category || "all").toLowerCase();
 
             filterProducts();
         });
@@ -149,10 +157,9 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput.addEventListener("input", filterProducts);
     }
 
-    // Add to cart buttons
+    // Add product to cart from card
     document.querySelectorAll(".add-btn").forEach(button => {
         button.addEventListener("click", () => {
-
             const card = button.closest(".product-card");
 
             if (card) {
@@ -164,17 +171,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // Open product details modal
     document.querySelectorAll(".details-btn").forEach(button => {
         button.addEventListener("click", () => {
-
             const card = button.closest(".product-card");
 
             if (!card || !modal) return;
 
             currentModalItem = getProductData(card);
 
-            const image = card.querySelector(".product-image img");
-
             if (modalImg) {
-                modalImg.src = image ? image.src : "";
+                if (currentModalItem.image) {
+                    modalImg.src = currentModalItem.image;
+                    modalImg.hidden = false;
+                } else {
+                    modalImg.removeAttribute("src");
+                    modalImg.hidden = true;
+                }
+
                 modalImg.alt = currentModalItem.name;
             }
 
@@ -193,42 +204,62 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (modalPrice) {
                 modalPrice.textContent =
-                    currentModalItem.price + " SAR";
+                    currentModalItem.price.toFixed(2) + " SAR";
             }
 
             modal.classList.remove("hidden");
         });
     });
 
-    // Add from modal
+    // Add product from modal
     if (modalAddBtn) {
         modalAddBtn.addEventListener("click", () => {
-
             if (currentModalItem) {
                 addToCart(currentModalItem);
-                modal.classList.add("hidden");
+
+                if (modal) {
+                    modal.classList.add("hidden");
+                }
             }
         });
     }
 
-    // Close modal button
-    if (closeModalBtn && modal) {
-        closeModalBtn.addEventListener("click", () => {
+    // Close modal
+    function closeModal() {
+        if (modal) {
             modal.classList.add("hidden");
-        });
+        }
+    }
+
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", closeModal);
     }
 
     // Close modal by clicking outside
     if (modal) {
         modal.addEventListener("click", event => {
-
             if (event.target === modal) {
-                modal.classList.add("hidden");
+                closeModal();
             }
         });
     }
 
-    // Initial cart counter
-    updateCartCounter();
+    // Close modal with Escape key
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeModal();
+        }
+    });
 
+    // Update counter when cart changes in another tab
+    window.addEventListener("storage", event => {
+        if (event.key === "mocheloCart") {
+            updateCartCounter();
+        }
+    });
+
+    // Initial setup
+    updateCartCounter();
+    filterProducts();
 });
+
