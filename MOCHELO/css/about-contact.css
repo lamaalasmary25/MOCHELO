@@ -16,6 +16,7 @@
 
 .about-content {
     flex: 1;
+    min-width: 0;
     max-width: 550px;
 }
 
@@ -29,7 +30,7 @@
 
 .about-content h1 {
     color: var(--dark-green);
-    font-size: 45px;
+    font-size: 48px;
     margin-bottom: 25px;
 }
 
@@ -42,10 +43,12 @@
 
 .about-image {
     flex: 1;
+    min-width: 0;
     max-width: 480px;
 }
 
 .about-image img {
+    display: block;
     width: 100%;
     height: 380px;
     object-fit: cover;
@@ -85,18 +88,20 @@
 
 .about-cards {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 25px;
     margin-top: 40px;
 }
 
 .about-card {
-    flex: 1;
+    flex: 1 1 220px;
+    min-width: 0;
     background-color: var(--cream);
     padding: 35px 25px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-    transition: 0.3s;
+    transition: transform 0.3s ease;
 }
 
 .about-card:hover {
@@ -114,7 +119,6 @@
     font-size: 15px;
     line-height: 1.8;
 }
-
 
 /* =========================
    CONTACT PAGE
@@ -134,15 +138,17 @@
     margin: auto;
 }
 
-/* CONTACT INFORMATION */
-
-.contact-info {
+.contact-info,
+.contact-form {
     flex: 1;
+    min-width: 0;
     background-color: var(--beige);
     padding: 40px;
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
 }
+
+/* CONTACT INFORMATION */
 
 .contact-info .subtitle {
     color: var(--olive);
@@ -152,7 +158,8 @@
     margin-bottom: 15px;
 }
 
-.contact-info h1 {
+.contact-info h1,
+.contact-info h2 {
     color: var(--dark-green);
     font-size: 42px;
     margin-bottom: 20px;
@@ -193,14 +200,6 @@
 
 /* CONTACT FORM */
 
-.contact-form {
-    flex: 1;
-    background-color: var(--beige);
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-}
-
 .contact-form label {
     display: block;
     color: var(--dark-green);
@@ -210,6 +209,7 @@
 
 .contact-form input,
 .contact-form textarea {
+    display: block;
     width: 100%;
     padding: 13px 15px;
     margin-bottom: 22px;
@@ -242,19 +242,19 @@
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s ease;
 }
 
 .contact-form button:hover {
     background-color: var(--olive);
 }
 
-
 /* =========================
    RESPONSIVE DESIGN
 ========================= */
 
-/* الأجهزة اللوحية */
+/* TABLETS */
+
 @media (max-width: 768px) {
 
     .about-page {
@@ -269,6 +269,7 @@
 
     .about-image {
         width: 100%;
+        max-width: none;
     }
 
     .about-image img {
@@ -293,7 +294,8 @@
         gap: 35px;
     }
 
-    .contact-info h1 {
+    .contact-info h1,
+    .contact-info h2 {
         font-size: 34px;
     }
 
@@ -305,7 +307,8 @@
     }
 }
 
-/* الجوال */
+/* MOBILE */
+
 @media (max-width: 480px) {
 
     .about-content h1 {
@@ -321,7 +324,8 @@
         font-size: 26px;
     }
 
-    .contact-info h1 {
+    .contact-info h1,
+    .contact-info h2 {
         font-size: 29px;
     }
 
@@ -329,4 +333,44 @@
     .contact-info {
         padding: 20px;
     }
+}
+
+.success-message {
+    color: #404820;
+    background-color: #D8D0B0;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.error-message {
+    color: #a52a2a;
+    background-color: #f8dddd;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+/* Success Message */
+.success-message {
+    background-color: #e5eddc;
+    color: #404820;
+    border: 1px solid #A8A85C;
+    padding: 14px 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Error Message */
+.error-message {
+    background-color: #f8dddd;
+    color: #a52a2a;
+    border: 1px solid #e5aaaa;
+    padding: 14px 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
