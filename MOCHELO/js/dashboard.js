@@ -30,13 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
-            const keyword = searchInput.value.trim().toLowerCase();
+    const keyword = searchInput.value.trim().toLowerCase();
 
-            tableBody.querySelectorAll("tr").forEach((row) => {
-                row.style.display = row.textContent.toLowerCase().includes(keyword)
-                    ? ""
-                    : "none";
-            });
+    tableBody.querySelectorAll("tr").forEach((row) => {
+    row.style.display = row.textContent.toLowerCase().includes(keyword)
+    ? ""
+    : "none";
+         });
         });
     }
 
@@ -57,95 +57,113 @@ document.addEventListener("DOMContentLoaded", () => {
     const messageSection = document.getElementById("messages");
 
     if (messageSection) {
-        const deleteMessageForms = messageSection.querySelectorAll("form");
+    const deleteMessageForms = messageSection.querySelectorAll("form");
 
-        deleteMessageForms.forEach((form) => {
-            form.addEventListener("submit", (e) => {
-                const confirmed = confirm(
-                    "Are you sure you want to delete this message?"
-                );
+    deleteMessageForms.forEach((form) => {
+    form.addEventListener("submit", (e) => {
+    const confirmed = confirm(
+    "Are you sure you want to delete this message?"
+    );
 
-                if (!confirmed) {
-                    e.preventDefault();
-                }
+    if (!confirmed) {
+    e.preventDefault();
+    }
             });
-        });
+         });
     }
 
 
-    // قسم الطلبات
     const ordersSection = document.getElementById("orders");
 
     if (ordersSection) {
 
-        // تحديث حالة الطلب
-        const statusForms = ordersSection.querySelectorAll(".status-form");
+    const statusForms = ordersSection.querySelectorAll(".status-form");
 
-        statusForms.forEach((form) => {
-            const statusSelect = form.querySelector('select[name="order_status"]');
-            const updateBtn = form.querySelector('button[type="submit"]');
+    statusForms.forEach((form) => {
+    const statusSelect = form.querySelector('select[name="order_status"]');
+    const updateBtn = form.querySelector('button[type="submit"]');
 
-            if (statusSelect) {
+    if (statusSelect) {
 
-                // تأكيد التحديث
-                form.addEventListener("submit", (e) => {
-                    const selectedStatus = statusSelect.value;
+    form.addEventListener("submit", (e) => {
+    const selectedStatus = statusSelect.value;
 
-                    if (!selectedStatus) {
-                        e.preventDefault();
-                        alert("Please select an order status.");
-                        return;
-                    }
+    if (!selectedStatus) {
+    e.preventDefault();
+    alert("Please select an order status.");
+    return;
+    }
 
-                    const confirmed = confirm(
-                        `Are you sure you want to change the order status to ${selectedStatus}?`
-                    );
+    const confirmed = confirm(
+    `Are you sure you want to change the order status to ${selectedStatus}?`
+    );
 
-                    if (!confirmed) {
-                        e.preventDefault();
-                        return;
-                    }
+    if (!confirmed) {
+    e.preventDefault();
+    return;
+    }
 
-                    // منع الضغط المتكرر
-                    if (updateBtn) {
-                        updateBtn.disabled = true;
-                        updateBtn.textContent = "Updating...";
-                    }
-                });
-
-            }
-        });
-
-
-        // تأكيد حذف الطلب
-        const deleteOrderForms = ordersSection.querySelectorAll(
-            'form:not(.status-form)'
-        );
-
-        deleteOrderForms.forEach((form) => {
-            form.addEventListener("submit", (e) => {
-                const confirmed = confirm(
-                    "Are you sure you want to delete this order?"
-                );
-
-                if (!confirmed) {
-                    e.preventDefault();
-                }
-            });
+    if (updateBtn) {
+    updateBtn.disabled = true;
+    updateBtn.textContent = "Updating...";
+    }
         });
 
     }
-// إخفاء رسائل النجاح تلقائياً بعد 3 ثوانٍ
-const successMessages = document.querySelectorAll(".success-msg");
+        });
 
-successMessages.forEach((message) => {
+
+    const deleteOrderForms = ordersSection.querySelectorAll(
+    'form:not(.status-form)'
+        );
+
+    deleteOrderForms.forEach((form) => {
+    form.addEventListener("submit", (e) => {
+    const confirmed = confirm(
+    "Are you sure you want to delete this order?"
+    );
+
+    if (!confirmed) {
+    e.preventDefault();
+    }
+          });
+       });
+
+    }
+    const successMessages = document.querySelectorAll(".success-msg");
+
+    successMessages.forEach((message) => {
     setTimeout(() => {
-        message.style.transition = "opacity 0.5s ease";
-        message.style.opacity = "0";
+    message.style.transition = "opacity 0.5s ease";
+    message.style.opacity = "0";
 
-        setTimeout(() => {
-            message.style.display = "none";
-        }, 500);
+    setTimeout(() => {
+    message.style.display = "none";
+    }, 500);
     }, 3000);
-});
-});
+          });
+       });
+    function applyResponsiveTableLabels() {
+    document.querySelectorAll(".table-wrapper table").forEach(function (table) {
+    const headers = Array.from(table.querySelectorAll("thead th")).map(function (th) {
+    return th.textContent.trim();
+        });
+
+    table.querySelectorAll("tbody tr").forEach(function (row) {
+    row.querySelectorAll("td").forEach(function (cell, index) {
+    if (headers[index] && !cell.hasAttribute("colspan")) {
+    cell.setAttribute("data-label", headers[index]);
+    }
+            });
+        });
+    });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+    applyResponsiveTableLabels();
+
+    document.querySelectorAll(".table-wrapper tbody").forEach(function (tbody) {
+    const observer = new MutationObserver(applyResponsiveTableLabels);
+    observer.observe(tbody, { childList: true, subtree: true });
+            });
+         });

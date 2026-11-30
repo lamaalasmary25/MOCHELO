@@ -317,7 +317,7 @@ function h($value) {
     <link rel="stylesheet" href="css/home.css">
 
     <!-- ملف تنسيق لوحة التحكم -->
-    <link rel="stylesheet" href="css/dashboard.css?v=7">
+    <link rel="stylesheet" href="css/dashboard.css?v=5">
 
 </head>
 
@@ -1032,7 +1032,7 @@ function h($value) {
 
     <!-- JavaScript الخاص بلوحة التحكم فقط -->
 
-    <script src="js/dashboard.js?v=6"></script>
+    <script src="js/dashboard.js?v=3"></script>
 
 </body>
 </html>

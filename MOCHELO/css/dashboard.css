@@ -1,12 +1,9 @@
-/* ===== لوحة ألوان MOCHÉLO الرسمية فقط ===== */
 :root {
-    --olive-green: #404820;     /* أخضر الشعار: العناوين والأزرار الأساسية */
-    --warm-cream: #F4ECDC;      /* كريمي: الخلفية الأساسية للموقع */
-    --matcha-soft: #A8A85C;     /* ماتشا هادئ: خلفيات الأقسام والتفاصيل */
-    --beige-card: #D8D0B0;      /* بيج: البطاقات والخلفيات الثانوية */
-    --sage-olive: #73794C;      /* أخضر متوسط: الأزرار الثانوية والتفاصيل */
-
-    /* الألوان الوظيفية فقط (التعديل والحذف والخطأ والنجاح) */
+    --olive-green: #404820;
+    --warm-cream: #F4ECDC;
+    --matcha-soft: #A8A85C;
+    --beige-card: #D8D0B0;
+    --sage-olive: #73794C;
     --edit-amber: #c78b2e;
     --danger-red: #b84a39;
     --success-green: #2f6f3e;
@@ -27,7 +24,35 @@ html, body {
     display: none !important;
 }
 
-/* ===== بانر عنوان الصفحة ===== */
+.floating-promo {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--olive-green);
+    color: var(--warm-cream);
+    padding: 8px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.88rem;
+    border-bottom: 2px solid var(--matcha-soft);
+}
+
+#close-promo-btn {
+    background: none;
+    border: none;
+    color: var(--beige-card);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#close-promo-btn:hover {
+    color: var(--warm-cream);
+}
+
 .page-banner {
     background-color: var(--beige-card);
     text-align: center;
@@ -57,7 +82,6 @@ html, body {
     color: var(--olive-green);
 }
 
-/* ===== الحاوية الرئيسية ===== */
 .dashboard-container {
     width: 100%;
     max-width: 1120px;
@@ -68,7 +92,6 @@ html, body {
     gap: 28px;
 }
 
-/* ===== بطاقات الإحصائيات (Grid) ===== */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -122,7 +145,6 @@ html, body {
     line-height: 1.2;
 }
 
-/* ===== البطاقات الرئيسية ===== */
 .card-box {
     background-color: var(--beige-card);
     padding: 26px;
@@ -174,7 +196,6 @@ html, body {
     font-size: 1.3rem;
 }
 
-/* ===== شريط البحث ===== */
 .search-form {
     display: flex;
     gap: 8px;
@@ -201,7 +222,6 @@ html, body {
     box-shadow: 0 0 0 3px rgba(168, 168, 92, 0.35);
 }
 
-/* ===== الأزرار ===== */
 .primary-btn,
 .secondary-btn {
     border: none;
@@ -239,7 +259,6 @@ html, body {
     transform: translateY(-2px);
 }
 
-/* ===== جدول المنتجات ===== */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -320,7 +339,6 @@ html, body {
     filter: brightness(1.1);
 }
 
-/* ===== نموذج إضافة وتعديل منتج ===== */
 .product-form {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -381,69 +399,6 @@ html, body {
     font-size: 0.92rem;
 }
 
-/* ===== التابلت (Media Query 1) ===== */
-@media (max-width: 992px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .product-form {
-        grid-template-columns: 1fr;
-    }
-
-    .full-width {
-        grid-column: span 1;
-    }
-}
-
-/* ===== الجوال (Media Query 2) ===== */
-@media (max-width: 600px) {
-    .dashboard-container {
-        padding: 0 14px;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .search-form {
-        max-width: 100%;
-    }
-
-    .card-box {
-        padding: 18px;
-    }
-}
-    .floating-promo {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background-color: var(--olive-green);
-    color: var(--warm-cream);
-    padding: 8px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    font-size: 0.88rem;
-    border-bottom: 2px solid var(--matcha-soft);
-}
-
-#close-promo-btn {
-    background: none;
-    border: none;
-    color: var(--beige-card);
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-#close-promo-btn:hover {
-    color: var(--warm-cream);
-}
-
-/* ===== Contact Messages and Orders ===== */
 .admin-data-table {
     width: 100%;
     min-width: 900px;
@@ -530,10 +485,25 @@ html, body {
     white-space: nowrap;
 }
 
-.status-pending { background: var(--beige-card); color: var(--olive-green); }
-.status-processing { background: var(--matcha-soft); color: var(--olive-green); }
-.status-completed { background: var(--success-green); color: var(--warm-cream); }
-.status-cancelled { background: var(--danger-red); color: var(--warm-cream); }
+.status-pending {
+    background: var(--beige-card);
+    color: var(--olive-green);
+}
+
+.status-processing {
+    background: var(--matcha-soft);
+    color: var(--olive-green);
+}
+
+.status-completed {
+    background: var(--success-green);
+    color: var(--warm-cream);
+}
+
+.status-cancelled {
+    background: var(--danger-red);
+    color: var(--warm-cream);
+}
 
 .order-actions-cell {
     min-width: 150px;
@@ -559,10 +529,182 @@ html, body {
     margin-top: 8px;
 }
 
-@media (max-width: 600px) {
-    .admin-data-table th,
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 0 14px;
+        margin: 24px auto;
+        gap: 20px;
+    }
+
+    .page-banner {
+        padding: 32px 16px;
+    }
+
+    .page-banner h1 {
+        font-size: 1.65rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-box {
+        padding: 16px;
+    }
+
+    .section-header-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .search-form {
+        max-width: 100%;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    #search-input {
+        grid-column: 1 / -1;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .table-wrapper {
+        overflow-x: visible;
+    }
+
+    #products-table,
+    .admin-data-table {
+        min-width: 0;
+        width: 100%;
+        background-color: transparent;
+    }
+
+    #products-table thead,
+    .admin-data-table thead {
+        display: none;
+    }
+
+    #products-table tbody,
+    #products-table tr,
+    #products-table td,
+    .admin-data-table tbody,
+    .admin-data-table tr,
     .admin-data-table td {
-        padding: 9px 8px;
-        font-size: 0.82rem;
+        display: block;
+        width: 100%;
+    }
+
+    #products-table tbody tr,
+    .admin-data-table tbody tr {
+        background-color: var(--warm-cream);
+        border: 1px solid var(--matcha-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        box-shadow: 0 3px 10px rgba(64, 72, 32, 0.08);
+    }
+
+    #products-table tbody tr:hover,
+    .admin-data-table tbody tr:hover {
+        background-color: var(--warm-cream);
+    }
+
+    #products-table tbody tr:last-child,
+    .admin-data-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    #products-table tbody td,
+    .admin-data-table tbody td {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--beige-card);
+        text-align: left;
+        font-size: 0.88rem;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #products-table tbody td:last-child,
+    .admin-data-table tbody td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+    }
+
+    #products-table tbody td::before,
+    .admin-data-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--sage-olive);
+        margin-bottom: 4px;
+    }
+
+    .long-text-cell,
+    .order-items-cell,
+    .order-actions-cell {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .actions-cell {
+        white-space: normal;
+    }
+
+    .actions-cell .edit-btn,
+    .actions-cell .delete-btn {
+        margin-top: 4px;
+    }
+
+    .order-actions-cell button,
+    .status-form button,
+    .status-form select {
+        width: 100%;
+    }
+
+    .empty-row,
+    #products-table tbody td[colspan],
+    .admin-data-table tbody td[colspan] {
+        text-align: center;
+    }
+
+    .empty-row::before,
+    #products-table tbody td[colspan]::before,
+    .admin-data-table tbody td[colspan]::before {
+        content: none;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
     }
 }
