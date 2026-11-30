@@ -1,3 +1,18 @@
+
+<?php
+require_once __DIR__ . '/includes/db.php';
+
+$stmt = $pdo->prepare("
+    SELECT id, name, description, category, price, image
+    FROM products
+    WHERE category IN ('Cakes', 'Cookies', 'Pastries')
+    ORDER BY id
+");
+
+$stmt->execute();
+$desserts = $stmt->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,236 +24,202 @@
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/menu.css?v=2">
+    <link rel="stylesheet" href="css/menu.css?v=9">
 
-    <script src="js/menu.js" defer></script>
-    
+    <script src="js/menu.js?v=3" defer></script>
 </head>
 
 <body>
 
-    <?php include 'includes/header.php'; ?>
+    <?php include __DIR__ . '/includes/header.php'; ?>
 
-    <section class="hero menu-hero">
-        <span class="page-badge">BAKED DAILY</span>
-        <h2>Our Desserts Menu</h2>
-        <p>Handcrafted cakes, cookies, and pastries designed to pair with your favorite cup.</p>
-        <a href="#desserts-menu" class="menu-link">Explore Desserts</a>
-    </section>
+    <main>
 
-    <section id="desserts-menu" class="menu-section">
+        <section class="hero menu-hero">
+            <span class="page-badge">BAKED DAILY</span>
 
-        <h2>Sweet Treats</h2>
+            <h1>Our Desserts Menu</h1>
 
-        <div class="search-box">
-            <input type="text" id="menu-search" placeholder="Search for a dessert...">
-        </div>
+            <p>
+                Handcrafted cakes, cookies, and pastries designed
+                to pair with your favorite cup.
+            </p>
 
-        <div class="categories">
-            <button class="category active" data-category="all">All</button>
-            <button class="category" data-category="cakes">Cakes</button>
-            <button class="category" data-category="cookies">Cookies</button>
-            <button class="category" data-category="pastries">Pastries</button>
-        </div>
+            <a href="#desserts-menu" class="menu-link">
+                Explore Desserts
+            </a>
+        </section>
 
-        <div class="menu-grid">
+        <section id="desserts-menu" class="menu-section">
 
-            <!-- Matcha Tiramisu -->
-            <div class="product-card"
-                data-id="9"
-                data-category="cakes"
-                data-name="Matcha Tiramisu"
-                data-price="28"
-                data-calories="320 kcal"
-                data-desc="Soft ladyfingers soaked in ceremonial matcha, layered with whipped mascarpone cream.">
+            <h2>Sweet Treats</h2>
 
-                <div class="product-image">
-                    <img src="assets/images/desserts.jpg" alt="Matcha Tiramisu">
-                </div>
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="menu-search"
+                    placeholder="Search for a dessert..."
+                    aria-label="Search desserts"
+                >
+            </div>
 
-                <span class="item-tag matcha-tag">Cake</span>
-                <h3>Matcha Tiramisu</h3>
-                <p>Creamy mascarpone layers dusted with rich Japanese matcha powder.</p>
+            <div class="categories">
+                <button type="button" class="category active" data-category="all">
+                    All
+                </button>
 
-                <div class="product-bottom">
-                    <span>28 SAR</span>
-                    <div class="card-actions">
-                        <button class="details-btn" type="button">Details</button>
-                        <button class="add-btn" type="button" data-name="Matcha Tiramisu">+</button>
+                <button type="button" class="category" data-category="cakes">
+                    Cakes
+                </button>
+
+                <button type="button" class="category" data-category="cookies">
+                    Cookies
+                </button>
+
+                <button type="button" class="category" data-category="pastries">
+                    Pastries
+                </button>
+            </div>
+
+            <div class="menu-grid">
+
+                <?php foreach ($desserts as $dessert): ?>
+
+                    <?php
+                    $category = strtolower($dessert['category']);
+
+                    if ($category === 'cakes') {
+                        $filterCategory = 'cakes';
+                        $tagClass = 'matcha-tag';
+                        $tagLabel = 'Cake';
+
+                    } elseif ($category === 'cookies') {
+                        $filterCategory = 'cookies';
+                        $tagClass = 'coffee-tag';
+                        $tagLabel = 'Cookie';
+
+                    } else {
+                        $filterCategory = 'pastries';
+                        $tagClass = 'pastry-tag';
+                        $tagLabel = 'Pastry';
+                    }
+
+                    $image = $dessert['image'] ?? '';
+                    ?>
+
+                    <div class="product-card"
+                         data-id="<?= (int) $dessert['id'] ?>"
+                         data-category="<?= htmlspecialchars($filterCategory, ENT_QUOTES, 'UTF-8') ?>"
+                         data-name="<?= htmlspecialchars($dessert['name'], ENT_QUOTES, 'UTF-8') ?>"
+                         data-price="<?= htmlspecialchars($dessert['price'], ENT_QUOTES, 'UTF-8') ?>"
+                         data-calories=""
+                         data-desc="<?= htmlspecialchars($dessert['description'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+
+                        <div class="product-image">
+
+                            <?php if (!empty($image)): ?>
+
+                                <img
+                                    src="<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>"
+                                    alt="<?= htmlspecialchars($dessert['name'], ENT_QUOTES, 'UTF-8') ?>"
+                                    loading="lazy"
+                                >
+
+                            <?php else: ?>
+
+                                <div class="no-image">
+                                    Image not available
+                                </div>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                        <span class="item-tag <?= $tagClass ?>">
+                            <?= htmlspecialchars($tagLabel, ENT_QUOTES, 'UTF-8') ?>
+                        </span>
+
+                        <h3>
+                            <?= htmlspecialchars($dessert['name'], ENT_QUOTES, 'UTF-8') ?>
+                        </h3>
+
+                        <p>
+                            <?= htmlspecialchars($dessert['description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                        </p>
+
+                        <div class="product-bottom">
+
+                            <span>
+                                <?= number_format((float) $dessert['price'], 2) ?> SAR
+                            </span>
+
+                            <div class="card-actions">
+
+                                <button class="details-btn" type="button">
+                                    Details
+                                </button>
+
+                                <button class="add-btn" type="button">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
                     </div>
-                </div>
+
+                <?php endforeach; ?>
+
             </div>
 
-            <!-- San Sebastian Cheesecake -->
-            <div class="product-card"
-                data-id="10"
-                data-category="cakes"
-                data-name="San Sebastian Cheesecake"
-                data-price="30"
-                data-calories="380 kcal"
-                data-desc="Caramelized Basque cheesecake with a soft, creamy center served with dark chocolate sauce.">
+            <p id="no-results" class="no-results hidden">
+                No desserts matched your search.
+            </p>
 
-                <div class="product-image">
-                    <img src="assets/images/san-sebastian.jpg" alt="San Sebastian Cheesecake">
+        </section>
+
+        <section class="menu-info-section">
+
+            <div class="highlights-grid">
+
+                <div class="info-box">
+                    <h3>Most Loved Pairings</h3>
+
+                    <ol>
+                        <li>Matcha Tiramisu + Classic Matcha</li>
+                        <li>San Sebastian Cheesecake + Iced Americano</li>
+                        <li>Matcha Cookie + Iced Spanish Latte</li>
+                    </ol>
                 </div>
 
-                <span class="item-tag coffee-tag">Cake</span>
-                <h3>San Sebastian Cheesecake</h3>
-                <p>Velvety burnt Basque cheesecake with warm chocolate drizzle.</p>
+                <div class="info-box">
+                    <h3>Allergen &amp; Freshness Notes</h3>
 
-                <div class="product-bottom">
-                    <span>30 SAR</span>
-                    <div class="card-actions">
-                        <button class="details-btn" type="button">Details</button>
-                        <button class="add-btn" type="button" data-name="San Sebastian Cheesecake">+</button>
-                    </div>
+                    <ul>
+                        <li>All desserts are baked fresh daily in-house</li>
+                        <li>Contains dairy, eggs, and wheat (gluten)</li>
+                        <li>Some items contain tree nuts such as pistachio</li>
+                    </ul>
                 </div>
+
             </div>
 
-            <!-- Matcha White Choc Cookie -->
-            <div class="product-card"
-                data-id="11"
-                data-category="cookies"
-                data-name="Matcha White Choc Cookie"
-                data-price="16"
-                data-calories="260 kcal"
-                data-desc="Chewy matcha-infused butter cookie stuffed with melted Belgian white chocolate chunks.">
+        </section>
 
-                <div class="product-image">
-                    <img src="assets/images/matcha-cookie.jpg" alt="Matcha White Choc Cookie">
-                </div>
-
-                <span class="item-tag matcha-tag">Cookie</span>
-                <h3>Matcha White Choc Cookie</h3>
-                <p>Soft-baked matcha cookie filled with creamy white chocolate.</p>
-
-                <div class="product-bottom">
-                    <span>16 SAR</span>
-                    <div class="card-actions">
-                        <button class="details-btn" type="button">Details</button>
-                        <button class="add-btn" type="button" data-name="Matcha White Choc Cookie">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Classic Chocolate Chip Cookie -->
-            <div class="product-card"
-                data-id="12"
-                data-category="cookies"
-                data-name="Classic Chocolate Chip Cookie"
-                data-price="15"
-                data-calories="275 kcal"
-                data-desc="Crisp golden edges with a gooey center packed with dark chocolate chunks and sea salt.">
-
-                <div class="product-image">
-                    <img src="assets/images/choco-cookie.jpg" alt="Classic Chocolate Chip Cookie">
-                </div>
-
-                <span class="item-tag coffee-tag">Cookie</span>
-                <h3>Classic Chocolate Chip Cookie</h3>
-                <p>Warm brown-butter cookie with dark chocolate chunks and sea salt.</p>
-
-                <div class="product-bottom">
-                    <span>15 SAR</span>
-                    <div class="card-actions">
-                        <button class="details-btn" type="button">Details</button>
-                        <button class="add-btn" type="button" data-name="Classic Chocolate Chip Cookie">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Butter Croissant -->
-            <div class="product-card"
-                data-id="13"
-                data-category="pastries"
-                data-name="Butter Croissant"
-                data-price="17"
-                data-calories="290 kcal"
-                data-desc="Flaky, golden French pastry baked fresh every morning with cultured butter.">
-
-                <div class="product-image">
-                    <img src="assets/images/croissant.jpg" alt="Butter Croissant">
-                </div>
-
-                <span class="item-tag pastry-tag">Pastry</span>
-                <h3>Butter Croissant</h3>
-                <p>Light, crisp, and flaky croissant baked fresh daily.</p>
-
-                <div class="product-bottom">
-                    <span>17 SAR</span>
-                    <div class="card-actions">
-                        <button class="details-btn" type="button">Details</button>
-                        <button class="add-btn" type="button" data-name="Butter Croissant">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pistachio Danish -->
-            <div class="product-card"
-                data-id="14"
-                data-category="pastries"
-                data-name="Pistachio Danish"
-                data-price="22"
-                data-calories="340 kcal"
-                data-desc="Crisp laminated pastry filled with roasted pistachio cream and crushed pistachios.">
-
-                <div class="product-image">
-                    <img src="assets/images/pistachio-danish.jpg" alt="Pistachio Danish">
-                </div>
-
-                <span class="item-tag pastry-tag">Pastry</span>
-                <h3>Pistachio Danish</h3>
-                <p>Golden flaky pastry topped with rich roasted pistachio glaze.</p>
-
-                <div class="product-bottom">
-                    <span>22 SAR</span>
-                    <div class="card-actions">
-                        <button class="details-btn" type="button">Details</button>
-                        <button class="add-btn" type="button" data-name="Pistachio Danish">+</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <p id="no-results" class="no-results hidden">
-            No desserts matched your search.
-        </p>
-
-    </section>
-
-    <section class="menu-info-section">
-
-        <div class="highlights-grid">
-
-            <div class="info-box">
-                <h3>Most Loved Pairings</h3>
-                <ol>
-                    <li>Matcha Tiramisu + Classic Matcha</li>
-                    <li>San Sebastian Cheesecake + Iced Americano</li>
-                    <li>Matcha Cookie + Iced Spanish Latte</li>
-                </ol>
-            </div>
-
-            <div class="info-box">
-                <h3>Allergen &amp; Freshness Notes</h3>
-                <ul>
-                    <li>All desserts are baked fresh daily in-house</li>
-                    <li>Contains dairy, eggs, and wheat (gluten)</li>
-                    <li>Some items contain tree nuts such as pistachio</li>
-                </ul>
-            </div>
-
-        </div>
-
-    </section>
+    </main>
 
     <!-- Product Details Modal -->
     <div id="item-modal" class="modal hidden">
 
         <div class="modal-content">
 
-            <button id="close-modal" class="close-modal" type="button">
+            <button
+                id="close-modal"
+                class="close-modal"
+                type="button"
+                aria-label="Close details"
+            >
                 &times;
             </button>
 
@@ -253,7 +234,11 @@
             <p id="modal-price" class="modal-price"></p>
 
             <div class="modal-actions">
-                <button id="modal-add-btn" class="primary-btn" type="button">
+                <button
+                    id="modal-add-btn"
+                    class="primary-btn"
+                    type="button"
+                >
                     Add to Cart
                 </button>
             </div>
@@ -264,8 +249,7 @@
 
     <div id="toast-msg" class="toast hidden"></div>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include __DIR__ . '/includes/footer.php'; ?>
 
 </body>
-
 </html>
