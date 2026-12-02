@@ -13,7 +13,7 @@
 
     <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/cart.css?v=12">
+    <link rel="stylesheet" href="css/cart.css?v=3">
 
     <script src="js/cart.js?v=8" defer></script>
 

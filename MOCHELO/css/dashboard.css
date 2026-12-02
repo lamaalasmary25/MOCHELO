@@ -401,7 +401,7 @@ html, body {
 
 .admin-data-table {
     width: 100%;
-    min-width: 900px;
+    min-width: 0;
     border-collapse: collapse;
     background-color: var(--warm-cream);
 }
@@ -413,17 +413,19 @@ html, body {
 
 .admin-data-table th,
 .admin-data-table td {
-    padding: 12px 10px;
+    padding: 10px 6px;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--beige-card);
     color: var(--olive-green);
-    font-size: 0.88rem;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .admin-data-table thead th {
     color: var(--warm-cream);
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .admin-data-table tbody tr:hover {
@@ -442,8 +444,8 @@ html, body {
 }
 
 .long-text-cell {
-    min-width: 170px;
-    max-width: 260px;
+    min-width: 0;
+    max-width: 155px;
     white-space: normal;
     overflow-wrap: anywhere;
 }
@@ -457,12 +459,13 @@ html, body {
     display: block;
     margin-top: 5px;
     color: var(--sage-olive);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 400;
 }
 
 .order-items-cell {
-    min-width: 160px;
+    min-width: 0;
+    max-width: 165px;
 }
 
 .order-items-cell > div {
@@ -476,11 +479,11 @@ html, body {
 
 .order-status {
     display: inline-block;
-    padding: 5px 9px;
+    padding: 4px 8px;
     border-radius: 20px;
     background: var(--beige-card);
     color: var(--olive-green);
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -506,14 +509,15 @@ html, body {
 }
 
 .order-actions-cell {
-    min-width: 150px;
+    min-width: 112px;
+    width: 112px;
 }
 
 .status-form {
     display: flex;
     flex-direction: column;
     gap: 7px;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
 }
 
 .status-form select {
@@ -523,10 +527,26 @@ html, body {
     border-radius: 6px;
     color: var(--olive-green);
     background: var(--warm-cream);
+    font-size: 0.8rem;
+}
+
+.order-actions-cell form {
+    width: 100%;
+    margin: 0;
 }
 
 .order-actions-cell form + form {
-    margin-top: 8px;
+    margin-top: 7px;
+}
+
+.order-actions-cell button {
+    width: 100%;
+    display: block;
+    margin-right: 0;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    white-space: nowrap;
 }
 
 @media (max-width: 992px) {

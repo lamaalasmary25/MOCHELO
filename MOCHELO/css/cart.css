@@ -108,12 +108,19 @@ textarea {
 
 .cart-section {
     min-width: 0;
+    background-color: var(--beige-card);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--matcha-soft);
+    box-shadow: 0 6px 18px rgba(64, 72, 32, 0.1);
 }
 
 .cart-section h2 {
     color: var(--olive-green);
-    font-size: 1.4rem;
-    margin-bottom: 20px;
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--matcha-soft);
 }
 
 /* CART TABLE */
@@ -121,13 +128,14 @@ textarea {
 .cart-table-wrapper {
     width: 100%;
     overflow-x: auto;
-    border-radius: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--matcha-soft);
     margin-bottom: 18px;
 }
 
 .cart-table {
     width: 100%;
-    min-width: 620px;
+    min-width: 0;
     border-collapse: collapse;
     background-color: var(--warm-cream);
 }
@@ -138,10 +146,10 @@ textarea {
 
 .cart-table th,
 .cart-table td {
-    padding: 12px 10px;
+    padding: 14px 12px;
     text-align: left;
     border-bottom: 1px solid var(--beige-card);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     vertical-align: middle;
     color: var(--olive-green);
 }
@@ -157,6 +165,10 @@ textarea {
 
 .cart-table tbody tr:hover {
     background-color: var(--beige-card);
+}
+
+.cart-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .cart-table tbody td[colspan] {
@@ -180,8 +192,8 @@ textarea {
 .qty-control {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    justify-content: flex-start;
+    gap: 6px;
 }
 
 .qty-control .qty-btn {
@@ -203,8 +215,9 @@ textarea {
 }
 
 .item-qty {
-    min-width: 22px;
+    min-width: 20px;
     text-align: center;
+    font-weight: 600;
 }
 
 /* REMOVE BUTTON */
@@ -213,10 +226,10 @@ textarea {
     background-color: var(--danger-red);
     color: var(--warm-cream);
     border: none;
-    padding: 6px 12px;
+    padding: 7px 14px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 600;
     transition: transform 0.25s ease, filter 0.25s ease;
 }
@@ -234,7 +247,7 @@ textarea {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin: 20px 0 30px;
+    margin: 18px 0 0;
 }
 
 .continue-btn {
@@ -912,6 +925,29 @@ textarea {
         padding: 6px 3px;
         font-size: 11px;
         overflow-wrap: break-word;
+    }
+    .cart-section {
+        padding: 14px;
+    }
+
+    .qty-control {
+        gap: 3px;
+    }
+
+    .qty-control .qty-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 0.8rem;
+    }
+
+    .item-qty {
+        min-width: 14px;
+        font-size: 11px;
+    }
+
+    .remove-btn {
+        padding: 5px 6px;
+        font-size: 10px;
     }
 
      .cart-table img{
